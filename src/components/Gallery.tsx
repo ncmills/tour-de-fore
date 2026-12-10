@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import FadeIn from "./FadeIn";
+import { isVideoSrc } from "@/lib/media";
 
 interface GalleryProps {
   images: string[];
@@ -52,13 +53,29 @@ export default function Gallery({ images }: GalleryProps) {
                 className="relative w-full overflow-hidden rounded-2xl group cursor-pointer block"
               >
                 <div className={`bg-bg-alt animate-pulse ${aspect}`} />
-                <Image
-                  src={src}
-                  alt={`Trip photo ${i + 1}`}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 33vw"
-                  className="object-cover absolute inset-0 transition-transform duration-700 group-hover:scale-105"
-                />
+                {isVideoSrc(src) ? (
+                  <>
+                    <video
+                      src={`${src}#t=0.1`}
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={`Trip video ${i + 1}`}
+                      className="object-cover absolute inset-0 w-full h-full"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                      <span className="w-12 h-12 rounded-full bg-black/50 text-white flex items-center justify-center text-lg">&#9654;</span>
+                    </span>
+                  </>
+                ) : (
+                  <Image
+                    src={src}
+                    alt={`Trip photo ${i + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                    className="object-cover absolute inset-0 transition-transform duration-700 group-hover:scale-105"
+                  />
+                )}
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500" />
               </button>
             </FadeIn>
@@ -116,14 +133,26 @@ export default function Gallery({ images }: GalleryProps) {
               className="relative w-[90vw] h-[80vh] md:w-[80vw] md:h-[85vh]"
               onClick={(e) => e.stopPropagation()}
             >
-              <Image
-                src={images[selected]}
-                alt={`Trip photo ${selected + 1}`}
-                fill
-                sizes="90vw"
-                className="object-contain"
-                priority
-              />
+              {isVideoSrc(images[selected]) ? (
+                <video
+                  src={images[selected]}
+                  controls
+                  muted
+                  playsInline
+                  autoPlay
+                  aria-label={`Trip video ${selected + 1}`}
+                  className="absolute inset-0 w-full h-full object-contain"
+                />
+              ) : (
+                <Image
+                  src={images[selected]}
+                  alt={`Trip photo ${selected + 1}`}
+                  fill
+                  sizes="90vw"
+                  className="object-contain"
+                  priority
+                />
+              )}
             </motion.div>
 
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/50 text-sm tracking-wide font-body">
