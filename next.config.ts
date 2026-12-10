@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "www.uclubkentucky.com" },
       { protocol: "https", hostname: "golfcoursegurus.com" },
       { protocol: "https", hostname: "golf-pass-brightspot.s3.amazonaws.com" },
+      { protocol: "https", hostname: "golf-pass.brightspotcdn.com" },
       { protocol: "https", hostname: "cdn.greaterzion.com" },
       { protocol: "https", hostname: "sunriverres.wpenginepowered.com" },
       { protocol: "https", hostname: "bouldercanyongolf.com" },
